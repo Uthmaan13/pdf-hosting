@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Document Portal</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f5fc;
+    color: #17365d;
+    text-align: center;
+}
+
+header {
+    background: linear-gradient(135deg, #102e55, #3279bb);
+    color: white;
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.button {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    padding: 14px 24px;
+    margin: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+iframe {
+    width: 100%;
+    height: 800px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+footer {
+    padding: 25px;
+    color: #64748b;
+}
+
+@media(max-width: 600px) {
+    iframe {
+        height: 500px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Digital Document Portal</h1>
+    <p>Um Kalthoom School</p>
+    <p>Mathematics Department | Miss Raeesah</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>View or download the document using the links below.</p>
+
+        <a class="button" href="document.pdf" target="_blank">
+            Open PDF
+        </a>
+
+        <a class="button" href="document.pdf" download>
+            Download PDF
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Document Preview</h2>
+        <iframe src="document.pdf" title="PDF Preview"></iframe>
+    </div>
+
+    <div class="card">
+        <h2>Scan to Access</h2>
+        <p>Scan the QR code to access this page on any device.</p>
+
+        <div id="qrcode"></div>
+
+        <a class="button" id="downloadQR" download="QRCode.png">
+            Download QR Code
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    Um Kalthoom School | Mathematics Department
+</footer>
+
+<script>
+const pageURL = window.location.href.split(/[?#]/)[0];
+
+new QRCode(document.getElementById("qrcode"), {
+    text: pageURL,
+    width: 220,
+    height: 220,
+    colorDark: "#102e55",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+});
+
+document.getElementById("downloadQR")
+.addEventListener("click", function(event) {
+    const canvas = document.querySelector("#qrcode canvas");
+    if (canvas) {
+        this.href = canvas.toDataURL("image/png");
+    } else {
+        event.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
